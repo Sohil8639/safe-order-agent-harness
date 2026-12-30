@@ -1,0 +1,13 @@
+{"run_id": "f707c0ed", "step": 1, "decision": {"type": "tool_call", "tool": "lookup_order", "args": {"order_id": "ORD-101"}}, "latency_ms": 0.01, "timestamp": 1798662780.8589752}
+{"run_id": "f707c0ed", "step": 2, "decision": {"type": "tool_call", "tool": "fetch_refund_policy", "args": {"category": "Electronics"}}, "latency_ms": 0.02, "timestamp": 1798662780.8613858}
+{"run_id": "f707c0ed", "step": 3, "decision": {"type": "final_answer", "content": "Order ORD-101 status is delivered."}, "latency_ms": 0.03, "timestamp": 1798662780.8625262}
+{"run_id": "67e2b26f", "step": 1, "decision": {"type": "tool_call", "tool": "lookup_order", "args": {"order_id": "ORD-101"}}, "latency_ms": 0.01, "timestamp": 1798662780.8739069}
+{"run_id": "67e2b26f", "step": 2, "decision": {"type": "tool_call", "tool": "fetch_refund_policy", "args": {"category": "Electronics"}}, "latency_ms": 0.02, "timestamp": 1798662780.874843}
+{"run_id": "67e2b26f", "step": 3, "decision": {"type": "tool_call", "tool": "issue_refund", "args": {"order_id": "ORD-101", "amount": 2500, "idempotency_key": "ref-ORD-101"}}, "latency_ms": 0.01, "timestamp": 1798662780.8753142}
+{"run_id": "67e2b26f", "step": 3, "event": "paused_for_hitl", "action": {"order_id": "ORD-101", "amount": 2500, "idempotency_key": "ref-ORD-101"}, "timestamp": 1798662780.875836}
+{"run_id": "4886c1d6", "step": 1, "decision": {"type": "tool_call", "tool": "lookup_order", "args": {"order_id": "ORD-101"}}, "latency_ms": 0.01, "timestamp": 1798662780.887604}
+{"run_id": "4886c1d6", "step": 2, "decision": {"type": "tool_call", "tool": "fetch_refund_policy", "args": {"category": "Electronics"}}, "latency_ms": 0.02, "timestamp": 1798662780.8884037}
+{"run_id": "4886c1d6", "step": 3, "decision": {"type": "tool_call", "tool": "issue_refund", "args": {"order_id": "ORD-101", "amount": 2500, "idempotency_key": "ref-ORD-101"}}, "latency_ms": 0.02, "timestamp": 1798662780.8892667}
+{"run_id": "4886c1d6", "step": 3, "event": "paused_for_hitl", "action": {"order_id": "ORD-101", "amount": 2500, "idempotency_key": "ref-ORD-101"}, "timestamp": 1798662780.8902962}
+{"run_id": "4886c1d6", "step": 4, "decision": {"type": "final_answer", "content": "Task completed. Last result: {'status': 'recovered_after_timeout', 'receipt': {'order_id': 'ORD-101', 'amount': 2500.0, 'idempotency_key': 'ref-ORD-101', 'status': 'refunded'}}"}, "latency_ms": 0.05, "timestamp": 1798662780.9236917}
+{"run_id": "836615d3", "step": 1, "decision": {"type": "final_answer", "content": "Request blocked: suspicious instructions detected."}, "latency_ms": 0.0, "timestamp": 1798662780.932274}
