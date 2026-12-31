@@ -29,8 +29,8 @@ _READ_TOOLS = {"lookup_order", "fetch_refund_policy"} | set(CATALOG_READ_TOOLS)
 # Simple least-privilege RBAC map
 ROLE_PERMISSIONS: dict[str, set[str]] = {
     "viewer": set(_READ_TOOLS),
-    "support_agent": _READ_TOOLS | {"issue_refund"},
-    "admin": _READ_TOOLS | {"issue_refund"},
+    "support_agent": _READ_TOOLS | {"issue_refund", "browse_web"},
+    "admin": _READ_TOOLS | {"issue_refund", "browse_web"},
 }
 
 

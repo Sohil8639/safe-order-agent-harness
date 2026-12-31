@@ -2,9 +2,14 @@ from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ValidationError
+from typing import Literal
 
+from pydantic import BaseModel, Field, ValidationError
+
+import browser_agent
+from browser_agent import domain_allowed
 from catalog_store import CatalogStore
+from security import is_tool_authorized
 from harness import run_agent, load_state
 from job_store import RunStore
 from llm_agent import check_catalog_freshness, run_live_agent_stream
@@ -107,6 +112,33 @@ def stream_agent(req: RunRequest):
         ),
         media_type="text/event-stream",
         headers={"X-Run-Id": run_id, **SSE_HEADERS},
+    )
+
+
+class BrowseRequest(BaseModel):
+    instructions: str = Field(min_length=5, max_length=2000)
+    source: str = Field(default="amazon_in", pattern=r"^[a-z0-9_]{2,30}$")
+    kind: Literal["order", "wishlist", "cart"] = "order"
+    start_url: str | None = None
+    user_role: str = "support_agent"
+    max_steps: int = Field(default=15, ge=1, le=30)
+
+
+@app.post("/browse")
+def browse_site(req: BrowseRequest):
+    """Instruction-driven, read-only browsing of an allowlisted site. User logs in by hand."""
+    if not is_tool_authorized(req.user_role, "browse_web"):
+        raise HTTPException(status_code=403, detail=f"Role '{req.user_role}' may not browse.")
+    if req.start_url and not domain_allowed(req.start_url):
+        raise HTTPException(status_code=400, detail="start_url is not on the allowed domain list.")
+    if browser_agent._browse_lock.locked():
+        raise HTTPException(status_code=409, detail="A browsing session is already running.")
+    return StreamingResponse(
+        browser_agent.stream_browse(
+            req.instructions, req.source, req.kind, start_url=req.start_url, max_steps=req.max_steps
+        ),
+        media_type="text/event-stream",
+        headers=SSE_HEADERS,
     )
 
 

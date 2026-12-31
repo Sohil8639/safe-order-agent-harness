@@ -26,7 +26,7 @@ function ago(iso: string) {
   return `${Math.round(m / 1440)} days ago`;
 }
 
-export function CatalogPanel({ apiBaseUrl = "/api/agent" }: { apiBaseUrl?: string }) {
+export function CatalogPanel({ apiBaseUrl = "/api/agent", refreshKey = 0 }: { apiBaseUrl?: string; refreshKey?: number }) {
   const [data, setData] = useState<Summary | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -47,10 +47,10 @@ export function CatalogPanel({ apiBaseUrl = "/api/agent" }: { apiBaseUrl?: strin
 
   useEffect(() => {
     load();
-  }, [load]);
+  }, [load, refreshKey]);
 
   return (
-    <aside className="flex h-[calc(100vh-8rem)] min-h-[560px] flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 shadow-xl">
+    <aside className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-slate-100 shadow-xl">
       <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
         <div>
           <div className="text-[15px] font-medium">Imported data</div>
