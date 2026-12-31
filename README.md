@@ -1,0 +1,5 @@
+I built safe-order-agent-harness in Python/FastAPI with Ollama (llama3.2) and SSE streaming to show how to wrap a non-deterministic tool loop in production guardrails—deterministic routing, citation-grounded RAG, RBAC/PII redaction, token budgeting, SQLite-backed idempotency leases, and a critic/verifier gate—verified by a 19-test pytest suite.
+
+Two real failures stood out: first, llama3.2 skipped lookup_order on ORD-101 and hallucinated eligibility—which pushed me to add deterministic pre-loop routing and trajectory assertions. Second, in my RAG test suite, shared boilerplate words (refund, policy) inflated token overlap so QuantumWidgets falsely returned grounded: True—fixing that meant separating domain-specific tokens from boilerplate.
+
+Every local layer is intentionally lightweight and deterministic for fast CI feedback—regex/keyword routing, lexical retrieval, char/4 token estimates, and SQLite leases. In an enterprise deployment on AWS/GCP, I'd swap those interfaces for embeddings/reranking, OIDC/IAM scopes, Redis/PostgreSQL leases, and queue-backed workers without changing the core harness contract.

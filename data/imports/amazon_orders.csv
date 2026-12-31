@@ -1,0 +1,3 @@
+﻿order_id,title,amount,currency,status,delivery_date,buyer_name,email
+AMZ-IN-101,Sony WH-1000XM5 Headphones,24990,INR,delivered,2026-12-20,Sohil,test@example.com
+AMZ-IN-102,Logitech MX Master 3S,8495,INR,delivered,2026-12-10,Sohil,test@example.com

@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import Literal
 from pydantic import BaseModel, Field
+from retriever import retrieve_policy
 
 # Simulated Orders DB (like RDS PostgreSQL)
 ORDERS_DB = {
@@ -31,11 +32,24 @@ def lookup_order(args: LookupOrderInput) -> dict:
         return {"error": f"Order {args.order_id} not found"}
     return {"order_id": args.order_id, **order}
 
-def fetch_refund_policy(args: RefundPolicyInput) -> dict:
-    """Simple RAG retrieval from refund_policy.md"""
-    text = Path("data/refund_policy.md").read_text(encoding="utf-8")
-    matches = [line for line in text.splitlines() if args.category.lower() in line.lower() or "high-value" in line.lower()]
-    return {"category": args.category, "policy_excerpt": matches}
+def fetch_refund_policy(payload):
+    category = getattr(payload, "category", None)
+    if category is None and isinstance(payload, dict):
+        category = payload.get("category", "")
+    if category is None:
+        category = str(payload)
+
+    retrieval = retrieve_policy(f"refund policy {category}")
+    return {
+        "category": category,
+        "grounded": retrieval["grounded"],
+        "citations": retrieval["citations"],
+        "chunks": retrieval["chunks"],
+        "policy_excerpt": [c["text"] for c in retrieval["chunks"]],
+        "fallback_reason": retrieval.get("fallback_reason"),
+    }
+
+
 
 def issue_refund(args: IssueRefundInput, simulate_timeout: bool = False) -> dict:
     """Mutating tool with idempotency protection so retries never double-refund."""
